@@ -25,6 +25,15 @@
 .ko-helper{display:none}.topping-entry{display:inline}.topping-entry:not(:last-child)::after{content:" · "}.menu-link-qr{display:flex;flex:none;align-items:center;gap:7px;text-decoration:none;color:#fff8e5;line-height:1.15;font-size:14px;font-weight:800}.menu-link-qr svg{width:106px;height:106px;display:block;flex:none;background:white;border-radius:3px}.menu-link-qr span{white-space:nowrap}.menu-link-qr small{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#e7d9b8}.menu-link-qr:focus-visible{outline:3px solid #ebd4a0;outline-offset:3px}
 @media(min-width:750px) and (orientation:landscape){.board{gap:12px;padding-top:16px;padding-bottom:16px}.masthead{height:118px;gap:10px;padding:6px 13px}.brand{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.brand h1{font-size:42px}.brand span{font-size:13px}.promo{min-width:150px;max-width:340px;padding:9px 12px;font-size:20px;flex:1}.board[data-lang]:not([data-lang="ko"]) .promo{max-width:340px;font-size:18px}.language-switch{flex:none;gap:4px;display:grid;grid-template-columns:repeat(3,max-content);align-items:center}.language-switch button{font-size:18px;padding:8px 10px}.unit{font-size:15px}.fullscreen-toggle{font-size:16px;padding:8px}.menu-link-qr svg{width:106px;height:106px}}
 @media(max-width:749px),(orientation:portrait){.menu-link-qr{display:none}.language-switch{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.language-switch button{white-space:nowrap;font-size:14px;min-height:36px;min-width:0;padding:7px 5px}.board[data-lang]:not([data-lang="ko"]) .ko-helper{display:block;color:#70695c;font-weight:550;font-size:13px;line-height:1.35;letter-spacing:0;margin-top:4px;word-break:keep-all}.board[data-lang]:not([data-lang="ko"]) .heading .ko-helper{color:#eadfc8;font-size:13px;font-weight:600}.board[data-lang]:not([data-lang="ko"]) .toppings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}.board[data-lang]:not([data-lang="ko"]) .topping-entry{display:block;border-bottom:1px solid #e4ddce;padding-bottom:5px}.board[data-lang]:not([data-lang="ko"]) .topping-entry::after{content:none}.board[data-lang]:not([data-lang="ko"]) .name{font-size:20px!important;line-height:1.25}.board[data-lang]:not([data-lang="ko"]) .item{align-items:start}}
+
+/* Korean monitor: recover vertical room in the Kaymak/Sets column only. */
+@media(min-width:750px) and (orientation:landscape){
+ .board[data-lang="ko"] .column:nth-child(2){gap:8px}
+ .board[data-lang="ko"] .column:nth-child(2) .heading{margin-bottom:4px}
+ .board[data-lang="ko"] .column:nth-child(2) .item{min-height:32px;padding-top:2px;padding-bottom:3px}
+ .board[data-lang="ko"] .column:nth-child(2) .desc{font-size:18px;line-height:1.16;margin-top:2px}
+ .board[data-lang="ko"] .bread-extra .name{font-size:20px;line-height:1.15;white-space:nowrap;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:normal}
+}
 </style>
 </head>
 <body>
@@ -77,7 +86,7 @@ function renderSection(category){
  if(title==="샐러드 추가 토핑"&&items.length&&items.every(item=>item[1]===items[0][1])){
   section.append(make("span","top-price",u(9)+items[0][1].toLocaleString("ko-KR")));const list=make("p","toppings");for(const [name] of items){list.append(withKorean(make("span","topping-entry",t(name)),name));}section.append(list);
  }else items.forEach(([name,price,desc])=>{
-  const row=make("div","item");row.append(withKorean(make("div","name",t(name)),name),make("div","price",price===null?"":price.toLocaleString("ko-KR")));if(desc)row.append(make("div","desc",t(desc)));section.append(row);
+  const row=make("div","item");if(name==="바게트 / 난 / 피타브레드 추가")row.classList.add("bread-extra");row.append(withKorean(make("div","name",t(name)),name),make("div","price",price===null?"":price.toLocaleString("ko-KR")));if(desc)row.append(make("div","desc",t(desc)));section.append(row);
  });
  if(note)section.append(make("p","note",t(note)));
  return section;
