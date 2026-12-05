@@ -24,7 +24,8 @@
 (function(){
 "use strict";
 const board=document.getElementById("board"), grid=document.getElementById("menu-board");
-const categories=window.MENU||[];
+let categories=window.MENU||[];
+let menuFingerprint=JSON.stringify(categories);
 const columnNames=[
 ["샐러드","샐러드 추가 토핑"],
 ["카이막 시리즈","셋트"],
@@ -44,6 +45,8 @@ function renderSection(category){
  if(note)section.append(make("p","note",note));
  return section;
 }
+function renderMenu(){
+grid.replaceChildren();
 const used=new Set();
 columnNames.forEach(names=>{
  const col=make("div","column");
@@ -54,6 +57,31 @@ categories.filter(c=>!used.has(c[0])).forEach(c=>{
  const shortest=[...grid.children].sort((a,b)=>a.textContent.length-b.textContent.length)[0];shortest.append(renderSection(c));
 });
 if(!categories.length)grid.append(make("p","no-data","메뉴 데이터를 불러올 수 없습니다."));
+}
+renderMenu();
+// Reload only the menu data, without refreshing the display or losing fullscreen.
+let refreshing=false;
+function refreshMenu(){
+ if(refreshing)return;
+ refreshing=true;
+ const script=document.createElement("script");
+ const previous=window.MENU;
+ script.src="./menu-data.js?v="+Date.now();
+ script.async=true;
+ script.onload=()=>{
+  try{
+   const next=window.MENU;
+   if(Array.isArray(next)&&next.length&&next.every(c=>Array.isArray(c)&&typeof c[0]==="string"&&Array.isArray(c[2])&&c[2].every(i=>Array.isArray(i)&&typeof i[0]==="string"&&(i[1]===null||Number.isFinite(i[1]))))){
+    const fingerprint=JSON.stringify(next);
+    if(fingerprint!==menuFingerprint){categories=next;menuFingerprint=fingerprint;renderMenu();fit();}
+   }else{window.MENU=previous;}
+  }finally{script.remove();refreshing=false;}
+ };
+ script.onerror=()=>{script.remove();refreshing=false;};
+ document.head.append(script);
+}
+setInterval(refreshMenu,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshMenu();});
 function fit(){const w=document.documentElement.clientWidth,h=window.innerHeight;board.style.setProperty("--scale",Math.min(w/1920,h/1080));}
 fit();window.addEventListener("resize",fit,{passive:true});
 })();
