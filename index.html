@@ -77,13 +77,19 @@
 <script>
 (function(){
 "use strict";
+// Capture the original HTML before menu rendering or wake-lock UI mutates the DOM.
+function staticPageSnapshot(doc){return doc.head.innerHTML.trim()+"\n"+doc.body.innerHTML.trim();}
+const loadedPageSnapshot=staticPageSnapshot(document);
+const autoReloadKey="beomadang:auto-reload:"+location.pathname.replace(/index\.html$/,"");
+let reloadPrefs=null;
+try{reloadPrefs=JSON.parse(sessionStorage.getItem(autoReloadKey+":prefs")||"null");sessionStorage.removeItem(autoReloadKey+":prefs");}catch(e){}
 const board=document.getElementById("board"), grid=document.getElementById("menu-board");
 let categories=window.MENU||[];
 let translations=window.MENU_TRANSLATIONS||{};
 const UI={"ko":["범아당","BEOMADANG CAFÉ · MENU","가격 단위: 원","⛶ 전체화면","메뉴판 전체화면","매장 Wi-Fi · 리뷰","비밀번호","Google Review시 랜덤 휘낭시에 1종 증정!","BEOMADANG · 메뉴 및 가격은 매장 상황에 따라 변경될 수 있습니다.","각 ","전체 메뉴판","메뉴 데이터를 불러올 수 없습니다.","이 브라우저는 웹 전체화면을 지원하지 않습니다. 크롬 또는 삼성 인터넷으로 열어 주세요.","전체화면 전환이 허용되지 않았습니다. 브라우저에서 직접 열고 다시 눌러 주세요.","범아당 호랑이 로고","Wi-Fi 및 안내 QR코드","Google 리뷰 QR코드"],"en":["BEOMADANG","CAFÉ · MENU","Prices: KRW","⛶ Fullscreen","Fullscreen menu","Wi-Fi & Reviews","Password","Leave a Google review and get a random financier!","BEOMADANG · Menu and prices are subject to change.","Each ","Full menu","Menu data could not be loaded.","Fullscreen is not supported. Please open in Chrome or Samsung Internet.","Fullscreen was not allowed. Open in your browser and try again.","Beomadang tiger logo","Wi-Fi and information QR codes","Google review QR code"],"ja":["BEOMADANG","カフェ · メニュー","価格：韓国ウォン","⛶ 全画面","メニューを全画面表示","Wi-Fi・レビュー","パスワード","Googleレビュー投稿でフィナンシェ1個プレゼント（ランダム）！","BEOMADANG · メニューと価格は変更になる場合があります。","各 ","全メニュー","メニューデータを読み込めませんでした。","全画面表示に対応していません。ChromeまたはSamsung Internetで開いてください。","全画面表示が許可されませんでした。ブラウザで開いて再度お試しください。","ボムアダンのトラのロゴ","Wi-Fi・案内QRコード","GoogleレビューQRコード"],"zh-CN":["BEOMADANG","咖啡馆 · 菜单","价格：韩元","⛶ 全屏","全屏菜单","Wi-Fi 与评价","密码","发布 Google 评价，随机赠送费南雪蛋糕一个！","BEOMADANG · 菜单及价格可能随门店情况调整。","每份 ","完整菜单","无法加载菜单数据。","此浏览器不支持全屏，请使用 Chrome 或三星浏览器打开。","未获全屏权限，请在浏览器中打开后重试。","Beomadang 老虎标志","Wi-Fi 及信息二维码","Google 评价二维码"],"zh-TW":["BEOMADANG","咖啡館 · 菜單","價格：韓元","⛶ 全螢幕","全螢幕菜單","Wi-Fi 與評論","密碼","發表 Google 評論，隨機贈送費南雪蛋糕一個！","BEOMADANG · 菜單及價格可能隨門市情況調整。","每份 ","完整菜單","無法載入菜單資料。","此瀏覽器不支援全螢幕，請使用 Chrome 或 Samsung Internet 開啟。","未獲全螢幕權限，請在瀏覽器中開啟後重試。","Beomadang 老虎標誌","Wi-Fi 及資訊 QR Code","Google 評論 QR Code"]};
 const mobileLayout=window.matchMedia("(max-width:749px),(orientation:portrait)");
 function preferredLanguage(){const raw=(navigator.languages?.[0]||navigator.language||"ko").toLowerCase();if(raw.startsWith("zh"))return /(?:-tw|-hk|-mo|-hant)/.test(raw)?"zh-TW":"zh-CN";if(raw.startsWith("ja"))return "ja";if(raw.startsWith("en"))return "en";return "ko";}
-let lang=mobileLayout.matches?preferredLanguage():"ko";
+let lang=reloadPrefs&&UI[reloadPrefs.lang]?reloadPrefs.lang:(mobileLayout.matches?preferredLanguage():"ko");
 const POSTERS=[{"src":"./%EB%B2%94%EC%96%B4%EB%8B%B9%20%EB%AA%A8%EC%B0%8C%20%EC%97%B0%EB%A7%90%20%ED%95%A0%EC%9D%B8%20%ED%8F%AC%EC%8A%A4%ED%84%B0.png","title":{"ko":"모찌 연말 할인","en":"Year-end mochi offer","ja":"もちの年末割引","zh-CN":"麻薯年末优惠","zh-TW":"麻糬年末優惠"}},{"src":"./%EB%B2%94%EC%95%84%EB%8B%B9%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%20%EB%94%94%EC%A0%80%ED%8A%B8%20%EB%A9%94%EB%89%B4.png","title":{"ko":"프리미엄 디저트","en":"Premium desserts","ja":"プレミアムデザート","zh-CN":"精品甜点","zh-TW":"精緻甜點"}},{"src":"./%ED%99%95%EC%A0%95_%EC%A7%84%ED%95%9C%20%EB%B8%94%EB%A3%A8%EB%B2%A0%EB%A6%AC%20%EA%B7%B8%EB%9E%98%EB%86%80%EB%9D%BC%20%EA%B7%B8%EB%A6%AD%20%EC%9A%94%EA%B1%B0%ED%8A%B8.png","title":{"ko":"블루베리 그래놀라 그릭 요거트","en":"Blueberry granola Greek yogurt","ja":"ブルーベリーグラノーラ＆ギリシャヨーグルト","zh-CN":"蓝莓格兰诺拉希腊酸奶","zh-TW":"藍莓燕麥脆片希臘優格"}}];
 const POSTER_COPY={"ko":["디저트 · 이벤트 보기","범아당 추천 디저트 & 이벤트","옆으로 밀어 더 보기 · 사진을 누르면 크게 볼 수 있어요"],"en":["Desserts & offers","Featured desserts & offers","Swipe for more · Tap a photo to enlarge"],"ja":["デザート・イベントを見る","おすすめデザート＆イベント","横にスワイプ · 写真をタップして拡大"],"zh-CN":["甜点与优惠","推荐甜点与优惠","左右滑动查看更多 · 点击图片放大"],"zh-TW":["甜點與優惠","推薦甜點與優惠","左右滑動看更多 · 點選圖片放大"]};
 const langIndex={en:0,ja:1,"zh-CN":2,"zh-TW":3};
@@ -205,7 +211,7 @@ const WAKE_COPY={
 };
 const wakeButton=document.getElementById("wake-toggle");
 const wakeSupported=!!(window.isSecureContext&&navigator.wakeLock&&typeof navigator.wakeLock.request==="function");
-let wakeSentinel=null,wakeRequestPending=false,wakeOverride=null;
+let wakeSentinel=null,wakeRequestPending=false,wakeOverride=typeof reloadPrefs?.wakeOverride==="boolean"?reloadPrefs.wakeOverride:null;
 function wantsWakeLock(){return wakeOverride===null?(!mobileLayout.matches||isFullscreen()):wakeOverride;}
 function updateWakeStatus(){
  const labels=WAKE_COPY[lang]||WAKE_COPY.ko;
@@ -244,6 +250,45 @@ if(mobileLayout.addEventListener)mobileLayout.addEventListener("change",reconcil
 document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",updateWakeStatus));
 setInterval(reconcileWakeLock,45000);
 syncFullscreen();
+
+// Check the HTML design every 5 minutes. Menu data still updates separately every minute.
+// Only the signage (landscape display or fullscreen) is automatically reloaded.
+const PAGE_CHECK_MS=300000;
+let pageCheckPending=false,lastPageCheck=0;
+function pageRevision(s){let hash=2166136261;for(let i=0;i<s.length;i++){hash^=s.charCodeAt(i);hash=Math.imul(hash,16777619);}return (hash>>>0).toString(16)+"-"+s.length;}
+async function checkPageRevision(){
+ if(pageCheckPending||document.visibilityState!=="visible"||(mobileLayout.matches&&!isFullscreen()))return;
+ if(Date.now()-lastPageCheck<PAGE_CHECK_MS-1000)return;
+ pageCheckPending=true;lastPageCheck=Date.now();
+ try{
+  const url=new URL("./index.html",location.href);
+  const res=await fetch(url.href,{cache:"no-store",credentials:"same-origin"});
+  if(!res.ok)return;
+  const latest=new DOMParser().parseFromString(await res.text(),"text/html");
+  if(!latest.getElementById("board")||!latest.getElementById("menu-board"))return;
+  const snapshot=staticPageSnapshot(latest);
+  if(snapshot===loadedPageSnapshot)return; // Same design: never interrupt the display.
+  const revision=pageRevision(snapshot);
+  // Guard against stale CDN responses or an unexpected browser serialization difference.
+  let storageOK=false;
+  try{
+   if(sessionStorage.getItem(autoReloadKey+":revision")===revision)return;
+   sessionStorage.setItem(autoReloadKey+":revision",revision);
+   sessionStorage.setItem(autoReloadKey+":prefs",JSON.stringify({lang,wakeOverride}));
+   storageOK=true;
+  }catch(e){}
+  if(storageOK){location.reload();}else{
+   const next=new URL(location.href);
+   if(next.searchParams.get("menu_rev")===revision)return;
+   next.searchParams.set("menu_rev",revision);location.replace(next.href);
+  }
+ }catch(e){/* Network/service errors: keep the current menu visible. */}
+ finally{pageCheckPending=false;}
+}
+lastPageCheck=Date.now();
+setInterval(checkPageRevision,PAGE_CHECK_MS);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkPageRevision();});
+window.addEventListener("focus",checkPageRevision);
 
 })();
 </script>
