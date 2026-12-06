@@ -67,6 +67,25 @@
  .column:first-child .heading{margin-bottom:5px}
  .column:first-child .item{padding-top:3px;padding-bottom:3px;min-height:35px}
 }
+/* New dessert: prominent but compact on the signage; first featured poster on mobile. */
+.new-dessert{background:#f6e4dc;border:1px solid #d7a398;border-radius:6px;padding:5px 6px}
+.new-dessert .name,.new-dessert .price{color:#9a382e}
+.new-badge{display:block;width:max-content;margin:3px 0 0 auto;padding:2px 5px;border-radius:4px;background:#a23c32;color:white;font-size:12px;font-weight:850;letter-spacing:.04em;line-height:1.1}
+@media(min-width:750px) and (orientation:landscape){
+ .column:first-child{gap:6px}
+ .column:first-child .heading{padding-top:6px;padding-bottom:6px;min-height:42px;margin-bottom:4px}
+ .column:first-child .item{padding-top:2px;padding-bottom:2px;min-height:33px}
+ .column:first-child .note{padding:5px 7px;margin-top:4px}
+ .column:first-child .toppings{padding:4px 5px;line-height:1.28}
+ .board[data-lang="ko"] .new-dessert .name{font-size:23px;letter-spacing:-.06em}
+ .new-dessert .price{font-size:24px}
+ .new-dessert .new-badge{font-size:11px;padding:1px 4px;margin-top:1px}
+}
+@media(max-width:749px),(orientation:portrait){
+ .new-dessert{padding:8px 6px}
+ .poster-new{border:2px solid #b65b4d}
+ .poster-new .poster-caption{color:#9a382e}
+}
 </style>
 </head>
 <body>
@@ -98,7 +117,7 @@ const UI={"ko":["범아당","BEOMADANG CAFÉ · MENU","가격 단위: 원","⛶ 
 const mobileLayout=window.matchMedia("(max-width:749px),(orientation:portrait)");
 function preferredLanguage(){const raw=(navigator.languages?.[0]||navigator.language||"ko").toLowerCase();if(raw.startsWith("zh"))return /(?:-tw|-hk|-mo|-hant)/.test(raw)?"zh-TW":"zh-CN";if(raw.startsWith("ja"))return "ja";if(raw.startsWith("en"))return "en";return "ko";}
 let lang=reloadPrefs&&UI[reloadPrefs.lang]?reloadPrefs.lang:(mobileLayout.matches?preferredLanguage():"ko");
-const POSTERS=[{"src":"./%EB%B2%94%EC%96%B4%EB%8B%B9%20%EB%AA%A8%EC%B0%8C%20%EC%97%B0%EB%A7%90%20%ED%95%A0%EC%9D%B8%20%ED%8F%AC%EC%8A%A4%ED%84%B0.png","title":{"ko":"모찌 연말 할인","en":"Year-end mochi offer","ja":"もちの年末割引","zh-CN":"麻薯年末优惠","zh-TW":"麻糬年末優惠"}},{"src":"./%EB%B2%94%EC%95%84%EB%8B%B9%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%20%EB%94%94%EC%A0%80%ED%8A%B8%20%EB%A9%94%EB%89%B4.png","title":{"ko":"프리미엄 디저트","en":"Premium desserts","ja":"プレミアムデザート","zh-CN":"精品甜点","zh-TW":"精緻甜點"}},{"src":"./%ED%99%95%EC%A0%95_%EC%A7%84%ED%95%9C%20%EB%B8%94%EB%A3%A8%EB%B2%A0%EB%A6%AC%20%EA%B7%B8%EB%9E%98%EB%86%80%EB%9D%BC%20%EA%B7%B8%EB%A6%AD%20%EC%9A%94%EA%B1%B0%ED%8A%B8.png","title":{"ko":"블루베리 그래놀라 그릭 요거트","en":"Blueberry granola Greek yogurt","ja":"ブルーベリーグラノーラ＆ギリシャヨーグルト","zh-CN":"蓝莓格兰诺拉希腊酸奶","zh-TW":"藍莓燕麥脆片希臘優格"}}];
+const POSTERS=[{"src":"./strawberry-meringue-roll.webp","title":{"ko":"NEW · 딸기 머랭 롤케이크 · 8,500","en":"NEW · Strawberry Meringue Roll Cake · 8,500","ja":"NEW · いちごのメレンゲロールケーキ · 8,500","zh-CN":"NEW · 草莓蛋白霜卷蛋糕 · 8,500","zh-TW":"NEW · 草莓蛋白霜捲蛋糕 · 8,500"},"new":true},{"src":"./%EB%B2%94%EC%96%B4%EB%8B%B9%20%EB%AA%A8%EC%B0%8C%20%EC%97%B0%EB%A7%90%20%ED%95%A0%EC%9D%B8%20%ED%8F%AC%EC%8A%A4%ED%84%B0.png","title":{"ko":"모찌 연말 할인","en":"Year-end mochi offer","ja":"もちの年末割引","zh-CN":"麻薯年末优惠","zh-TW":"麻糬年末優惠"}},{"src":"./%EB%B2%94%EC%95%84%EB%8B%B9%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%20%EB%94%94%EC%A0%80%ED%8A%B8%20%EB%A9%94%EB%89%B4.png","title":{"ko":"프리미엄 디저트","en":"Premium desserts","ja":"プレミアムデザート","zh-CN":"精品甜点","zh-TW":"精緻甜點"}},{"src":"./%ED%99%95%EC%A0%95_%EC%A7%84%ED%95%9C%20%EB%B8%94%EB%A3%A8%EB%B2%A0%EB%A6%AC%20%EA%B7%B8%EB%9E%98%EB%86%80%EB%9D%BC%20%EA%B7%B8%EB%A6%AD%20%EC%9A%94%EA%B1%B0%ED%8A%B8.png","title":{"ko":"블루베리 그래놀라 그릭 요거트","en":"Blueberry granola Greek yogurt","ja":"ブルーベリーグラノーラ＆ギリシャヨーグルト","zh-CN":"蓝莓格兰诺拉希腊酸奶","zh-TW":"藍莓燕麥脆片希臘優格"}}];
 const POSTER_COPY={"ko":["디저트 · 이벤트 보기","범아당 추천 디저트 & 이벤트","옆으로 밀어 더 보기 · 사진을 누르면 크게 볼 수 있어요"],"en":["Desserts & offers","Featured desserts & offers","Swipe for more · Tap a photo to enlarge"],"ja":["デザート・イベントを見る","おすすめデザート＆イベント","横にスワイプ · 写真をタップして拡大"],"zh-CN":["甜点与优惠","推荐甜点与优惠","左右滑动查看更多 · 点击图片放大"],"zh-TW":["甜點與優惠","推薦甜點與優惠","左右滑動看更多 · 點選圖片放大"]};
 const langIndex={en:0,ja:1,"zh-CN":2,"zh-TW":3};
 function t(s){return lang==="ko"?s:(translations[s]?.[langIndex[lang]]||s);}
@@ -129,7 +148,7 @@ function renderSection(category){
  if(title==="샐러드 추가 토핑"&&items.length&&items.every(item=>item[1]===items[0][1])){
   section.append(make("span","top-price",u(9)+items[0][1].toLocaleString("ko-KR")));const list=make("p","toppings");for(const [name] of items){list.append(withKorean(make("span","topping-entry",t(name)),name));}section.append(list);
  }else items.forEach(([name,price,desc])=>{
-  const row=make("div","item");if(name==="바게트 / 난 / 피타브레드 추가")row.classList.add("bread-extra");row.append(withKorean(make("div","name",t(name)),name),make("div","price",price===null?"":price.toLocaleString("ko-KR")));if(desc)row.append(make("div","desc",t(desc)));section.append(row);
+  const row=make("div","item");if(name==="바게트 / 난 / 피타브레드 추가")row.classList.add("bread-extra");const nameNode=withKorean(make("div","name",t(name)),name);const priceNode=make("div","price",price===null?"":price.toLocaleString("ko-KR"));if(name==="딸기 머랭 롤케이크"){row.classList.add("new-dessert");priceNode.append(make("span","new-badge","NEW"));}row.append(nameNode,priceNode);if(desc)row.append(make("div","desc",t(desc)));section.append(row);
  });
  if(note)section.append(make("p","note",t(note)));
  return section;
@@ -140,7 +159,7 @@ function makePosters(){
  section.append(heading,make("p","promo-hint",POSTER_COPY[lang][2]));
  const track=make("div","poster-track");
  for(const poster of POSTERS){
-  const card=make("a","poster-card");card.href=poster.src;card.target="_blank";card.rel="noopener";card.setAttribute("aria-label",poster.title[lang]);
+  const card=make("a","poster-card");if(poster.new)card.classList.add("poster-new");card.href=poster.src;card.target="_blank";card.rel="noopener";card.setAttribute("aria-label",poster.title[lang]);
   const pic=make("div","poster-picture"),img=make("img");img.src=poster.src;img.alt=poster.title[lang];img.loading="lazy";img.decoding="async";
   pic.append(img);card.append(pic,make("span","poster-caption",poster.title[lang]));track.append(card);
  }

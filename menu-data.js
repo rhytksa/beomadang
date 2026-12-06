@@ -360,6 +360,10 @@ window.MENU = [
     "DESSERTS",
     [
       [
+        "딸기 머랭 롤케이크",
+        8500
+      ],
+      [
         "티라미수",
         7500
       ],
@@ -964,6 +968,7 @@ window.MENU_TRANSLATIONS = {
     "甜点",
     "甜點"
   ],
+  "딸기 머랭 롤케이크": ["Strawberry Meringue Roll Cake","いちごのメレンゲロールケーキ","草莓蛋白霜卷蛋糕","草莓蛋白霜捲蛋糕"],
   "티라미수": [
     "Tiramisu",
     "ティラミス",
