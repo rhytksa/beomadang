@@ -354,10 +354,39 @@ window.MENU = [
         2000
       ]
     ]
+  ],
+  [
+    "디저트",
+    "DESSERTS",
+    [
+      [
+        "티라미수",
+        7500
+      ],
+      [
+        "티라미수 소금빵",
+        5500
+      ],
+      [
+        "브라우니",
+        2500
+      ]
+    ]
+  ],
+  [
+    "연말 할인",
+    "YEAR-END OFFER",
+    [
+      [
+        "모찌 (개당)",
+        3900,
+        "12월 31일까지"
+      ]
+    ]
   ]
 ];
 
-/* Localized labels, descriptions and categories. English, Japanese, Simplified Chinese. */
+/* Localized labels, descriptions and categories. English, Japanese, Simplified and Traditional Chinese. */
 window.MENU_TRANSLATIONS = {
   "시그니처 음료": [
     "Signature drinks",
@@ -928,5 +957,47 @@ window.MENU_TRANSLATIONS = {
     "ピタパン",
     "皮塔饼",
     "皮塔餅"
+  ],
+  "디저트": [
+    "Desserts",
+    "デザート",
+    "甜点",
+    "甜點"
+  ],
+  "티라미수": [
+    "Tiramisu",
+    "ティラミス",
+    "提拉米苏",
+    "提拉米蘇"
+  ],
+  "티라미수 소금빵": [
+    "Tiramisu Salt Bread",
+    "ティラミス塩パン",
+    "提拉米苏盐面包",
+    "提拉米蘇鹽麵包"
+  ],
+  "브라우니": [
+    "Brownie",
+    "ブラウニー",
+    "布朗尼",
+    "布朗尼"
+  ],
+  "연말 할인": [
+    "Year-end Offer",
+    "年末割引",
+    "年末优惠",
+    "年末優惠"
+  ],
+  "모찌 (개당)": [
+    "Mochi (each)",
+    "もち（1個）",
+    "麻薯（每个）",
+    "麻糬（每顆）"
+  ],
+  "12월 31일까지": [
+    "Until Dec 31",
+    "12月31日まで",
+    "截至12月31日",
+    "至12月31日止"
   ]
 };
