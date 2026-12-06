@@ -53,6 +53,12 @@
 /* Display wake-lock status is intentionally kept in the footer. */
 .footer{display:flex;align-items:center;justify-content:space-between;gap:10px}.footer-copy{margin-left:auto;text-align:right}.wake-toggle{flex:none;background:transparent;border:1px solid #a5b19e;border-radius:4px;color:#234337;padding:2px 6px;font:inherit;font-size:13px;line-height:1.15;font-weight:700;cursor:pointer;white-space:nowrap}.wake-toggle[hidden]{display:none}.wake-toggle[data-state="active"]{color:#315a34}.wake-toggle[data-state="blocked"]{color:#87601d}.wake-toggle:focus-visible{outline:2px solid #a97120;outline-offset:2px}
 @media(max-width:749px),(orientation:portrait){.wake-toggle{font-size:11px}.footer{flex-wrap:wrap}}
+
+/* Year-end dessert promotion: highlight the offer without adding a large banner. */
+.section[data-category="연말 할인"] .heading{background:#895622;border-left-color:#e8ba66}
+.section[data-category="연말 할인"] .price{color:#a0441e}
+.section[data-category="연말 할인"] .desc{color:#895622;font-weight:700}
+@media(min-width:750px) and (orientation:landscape){.column:first-child{gap:10px}.section[data-category="디저트"] .item,.section[data-category="연말 할인"] .item{min-height:33px;padding:3px 4px}.section[data-category="연말 할인"] .desc{font-size:18px;line-height:1.2}}
 </style>
 </head>
 <body>
@@ -95,7 +101,7 @@ function updateLanguageUI(){
 }
 let menuFingerprint=JSON.stringify([categories,translations]);
 const columnNames=[
-["샐러드","샐러드 추가 토핑"],
+["샐러드","샐러드 추가 토핑","디저트","연말 할인"],
 ["카이막 시리즈","셋트"],
 ["시그니처 음료","커피"],
 ["티 & 음료"],
